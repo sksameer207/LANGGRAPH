@@ -5,7 +5,6 @@ from langchain_core.tools import tool
 from langchain_tavily import TaviySearch
 load_dotenv()
 
-
 @tool
 def cesius_to_fareheat(num:float)->float:
     """takes a num value,which is in celsius 
