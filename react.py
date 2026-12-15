@@ -2,7 +2,7 @@
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
-from langchain_tavily import TaviySearch
+from langchain_tavily import TavilySearch
 load_dotenv()
 
 @tool
@@ -13,7 +13,10 @@ def cesius_to_fareheat(num:float)->float:
     return fahrenheit
         
 @tool
-def weathersearch()
+def weathersearch()->float:
+    "this function get weather temperature of particular city"
+    pass
+
 
         
 tools=[cesius_to_fareheat,weathersearch]
