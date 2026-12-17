@@ -1,13 +1,14 @@
 from dotenv import load_dotenv
 from langgraph.graph import END, START, MessagesState, StateGraph
 
-from langchain_core.messages import AIMessage
+
+from langchain_core.messages import AIMessage, HumanMessage
 from node import run_react_agent, tool_node
 load_dotenv()
 
 AGENT_REASON = "run_agent"
 ACT = "act"
-
+LAST=-1
 
 def should_continue(state: MessagesState) -> str:
     messages = state["messages"]
@@ -32,4 +33,11 @@ flow.add_conditional_edges(
 flow.add_edge(ACT, AGENT_REASON)
 app = flow.compile()
 app.get_graph().draw_mermaid_png(output_file_path="flow.png")
+
+if __name__=="__main__":
+    print("langgraph with function calling")
+    res=app.invoke({"messages":[HumanMessage(content="what is temperature in banglore")]})
+    print(res["messages"][LAST].content)
+
+
 
